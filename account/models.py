@@ -24,7 +24,7 @@ class User(AbstractUser):
     is_student = models.BooleanField(default=False, verbose_name='دانش آموز')
 
     national_code = models.CharField(max_length=10, unique=True, validators=[is_valid_national_code], verbose_name="کد ملی")
-    profile_img = models.ImageField(upload_to='account/', null=True, blank=True, verbose_name='تصویر پروفایل')
+    profile_img = models.ImageField(upload_to='images/account/profile', null=True, blank=True, verbose_name='تصویر پروفایل')
     phone = models.CharField(max_length=11, null=True, blank=True, validators=[validate_phone_number], verbose_name='شماره تلفن')
     father_name = models.CharField(max_length=30, null=True, blank=True, verbose_name="نام پدر")
     address = models.TextField(verbose_name="آدرس")
