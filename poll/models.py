@@ -16,30 +16,11 @@ class Poll(models.Model):
         ('parent', 'والدین'),
         ('student', 'دانش آموزان'),
     )
-    question = models.CharField(
-        max_length=30,
-        verbose_name='عنوان سوال',
-    )
-    active = models.BooleanField(
-        default=False,
-        verbose_name='فعال / غیرفعال',
-    )
-    for_user = models.CharField(
-        max_length=15,
-        choices=USER,
-        default='all',
-        verbose_name='برای کاربران',
-    )
-    users = models.ManyToManyField(
-        User,
-        related_name='poll_user',
-        blank=True,
-        verbose_name='کاربران',
-    )
-    create = models.DateTimeField(
-        default=timezone.now,
-        verbose_name='زمان ساخت',
-    )
+    question = models.CharField(max_length=30, verbose_name='عنوان سوال')
+    active = models.BooleanField(default=False, verbose_name='فعال / غیرفعال')
+    for_user = models.CharField(max_length=15, choices=USER, default='all', verbose_name='برای کاربران')
+    users = models.ManyToManyField(User, related_name='poll_user', blank=True, verbose_name='کاربران')
+    create = models.DateTimeField(default=timezone.now, verbose_name='زمان ساخت')
 
     # Metadata
     class Meta:
@@ -63,20 +44,9 @@ class PollOptions(models.Model):
     """
 
     # Fields
-    poll = models.ForeignKey(
-        Poll,
-        on_delete=models.CASCADE,
-        related_name='poll_option',
-        verbose_name='برای نظرسنجی',
-    )
-    option = models.CharField(
-        max_length=30,
-        verbose_name='گزینه',
-    )
-    option_count = models.IntegerField(
-        default=0,
-        verbose_name='شمارش گزینه',
-    )
+    poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name='poll_option', verbose_name='برای نظرسنجی')
+    option = models.CharField(max_length=30, verbose_name='گزینه')
+    option_count = models.IntegerField(default=0, verbose_name='شمارش گزینه')
 
     # Metadata
     class Meta:
