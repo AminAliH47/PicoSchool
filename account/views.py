@@ -1,13 +1,9 @@
-from django.contrib import (
-    auth,
-    messages,
-)
+from django.contrib import auth, messages
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import PasswordChangeView
-from django.shortcuts import (
-    render,
-    redirect,
-)
+from django.shortcuts import render, redirect
+
 from django.urls import reverse_lazy
 from account.decorators import is_login
 from account.models import User

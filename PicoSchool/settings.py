@@ -22,9 +22,9 @@ SECRET_KEY = os.environ.get("SECRET_KEY","1t 1s $ecure!")
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = int(os.environ.get("DEBUG", default=0))
+DEBUG = True
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS").split(" ")
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS")
 
 # Application definition
 
@@ -96,15 +96,9 @@ WSGI_APPLICATION = 'PicoSchool.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get("POSTGRES_DB" ,'school'),
-        'USER': os.environ.get("POSTGRES_USER" ,'postgres'),
-        'PASSWORD': os.environ.get("POSTGRES_PASSWORD", "password"),
-        'HOST': os.environ.get("PG_HOST", "db"),
-    },
-   'OPTIONS': {
-       'timeout': 20,
-   }
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
 
 
