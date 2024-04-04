@@ -34,7 +34,7 @@ def calendar_context_processor(request):
 
 
 def site_setting_context_processor(request):
-    setting = SiteSetting.objects.first()
+    setting = SiteSetting.objects.get(is_active=True)
     return {
         'setting': setting,
     }
