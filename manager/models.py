@@ -15,42 +15,14 @@ class EventCalendar(models.Model):
     """
 
     # Fields
-    id = models.IntegerField(
-        unique=True,
-        primary_key=True,
-        verbose_name="آیدی رویدار",
-    )
-    title = models.CharField(
-        max_length=10,
-        verbose_name="عنوان رویداد",
-    )
-    description = models.TextField(
-        max_length=100,
-        null=True,
-        blank=True,
-        verbose_name='توضیحات رویداد',
-    )
-    start = models.CharField(
-        max_length=60,
-        verbose_name="شروع رویداد",
-    )
-    end = models.CharField(
-        max_length=60,
-        default=start,
-        verbose_name="پایان رویداد",
-    )
-    backgroundColor = models.CharField(
-        max_length=15,
-        verbose_name="رنگ زمینه رویداد",
-    )
-    borderColor = models.CharField(
-        max_length=15,
-        verbose_name="رنگ خط رویداد",
-    )
-    publish = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="زمان ساخت",
-    )
+    id = models.IntegerField(unique=True, primary_key=True, verbose_name="آیدی رویدار")
+    title = models.CharField(max_length=10, verbose_name="عنوان رویداد")
+    description = models.TextField(max_length=100, null=True, blank=True, verbose_name='توضیحات رویداد')
+    start = models.CharField(max_length=60, verbose_name="شروع رویداد")
+    end = models.CharField(max_length=60, default=start, verbose_name="پایان رویداد")
+    backgroundColor = models.CharField(max_length=15, verbose_name="رنگ زمینه رویداد")
+    borderColor = models.CharField(max_length=15, verbose_name="رنگ خط رویداد")
+    publish = models.DateTimeField(auto_now_add=True, verbose_name="زمان ساخت")
 
     # Metadata
     class Meta:
@@ -82,27 +54,11 @@ class ExternalEventCalendar(models.Model):
     """
 
     # Fields
-    id = models.IntegerField(
-        unique=True,
-        primary_key=True,
-        verbose_name="آیدی رویدار",
-    )
-    title = models.CharField(
-        max_length=10,
-        verbose_name="عنوان رویداد",
-    )
-    backgroundColor = models.CharField(
-        max_length=15,
-        verbose_name="رنگ زمینه رویداد",
-    )
-    borderColor = models.CharField(
-        max_length=15,
-        verbose_name="رنگ خط رویداد",
-    )
-    publish = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="زمان ساخت",
-    )
+    id = models.IntegerField(unique=True, primary_key=True, verbose_name="آیدی رویدار")
+    title = models.CharField(max_length=10, verbose_name="عنوان رویداد")
+    backgroundColor = models.CharField(max_length=15, verbose_name="رنگ زمینه رویداد")
+    borderColor = models.CharField(max_length=15, verbose_name="رنگ خط رویداد")
+    publish = models.DateTimeField(auto_now_add=True, verbose_name="زمان ساخت")
 
     # Metadata
     class Meta:
@@ -121,23 +77,10 @@ class NoticeBox(models.Model):
     """
 
     # Fields
-    writer = models.ForeignKey(
-        to='account.User',
-        on_delete=models.CASCADE,
-        verbose_name="نویسنده اعلان",
-    )
-    title = models.CharField(
-        max_length=20,
-        verbose_name="عنوان اعلان",
-    )
-    description = models.TextField(
-        max_length=300,
-        verbose_name="متن اعلان",
-    )
-    publish = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="زمان ساخت",
-    )
+    writer = models.ForeignKey(to='account.User', on_delete=models.CASCADE, verbose_name="نویسنده اعلان")
+    title = models.CharField(max_length=20, verbose_name="عنوان اعلان")
+    description = models.TextField(max_length=300, verbose_name="متن اعلان")
+    publish = models.DateTimeField(auto_now_add=True, verbose_name="زمان ساخت")
 
     # Metadata
     class Meta:
@@ -167,10 +110,7 @@ class Grade(models.Model):
     """
 
     # Fields
-    name = models.CharField(
-        max_length=10,
-        verbose_name="نام مقطع",
-    )
+    name = models.CharField(max_length=10, verbose_name="نام مقطع",)
 
     # Metadata
     class Meta:
@@ -189,10 +129,7 @@ class Major(models.Model):
     """
 
     # Fields
-    name = models.CharField(
-        max_length=10,
-        verbose_name="نام رشته تحصیلی",
-    )
+    name = models.CharField(max_length=10,verbose_name="نام رشته تحصیلی",)
 
     # Metadata
     class Meta:
@@ -211,43 +148,15 @@ class Classes(models.Model):
     """
 
     # Fields
-    name = models.CharField(
-        max_length=15,
-        verbose_name="نام کلاس",
-    )
-    code = models.CharField(
-        max_length=10,
-        null=True,
-        blank=True,
-        verbose_name="شماره کلاس",
-    )
-    books = models.ManyToManyField(
-        to="manager.Books",
-        related_name="books_class",
-        verbose_name="کتاب های کلاس",
-    )
-    teacher = models.ManyToManyField(
-        to='account.User',
-        related_name="teacher_class",
-        limit_choices_to={"is_teacher": True},
-        verbose_name="معلم کلاس",
-    )
-    grade = models.ForeignKey(
-        Grade,
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="grade_classes",
-        verbose_name="مقطع",
-    )
-    major = models.ForeignKey(
-        Major,
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="major_classes",
-        verbose_name="رشته",
-    )
+    name = models.CharField(max_length=15, verbose_name="نام کلاس")
+    code = models.CharField(max_length=10, null=True, blank=True, verbose_name="شماره کلاس")
+    books = models.ManyToManyField(to="manager.Books", related_name="books_class", verbose_name="کتاب های کلاس")
+    teacher = models.ManyToManyField(to='account.User', related_name="teacher_class",
+                                     limit_choices_to={"is_teacher": True}, verbose_name="معلم کلاس")
+    grade = models.ForeignKey(Grade, null=True, blank=True, on_delete=models.SET_NULL, related_name="grade_classes",
+                              verbose_name="مقطع")
+    major = models.ForeignKey(Major, null=True, blank=True, on_delete=models.SET_NULL, related_name="major_classes",
+                              verbose_name="رشته")
 
     # Metadata
     class Meta:
@@ -273,34 +182,13 @@ class Books(models.Model):
     """
 
     # Fields
-    name = models.CharField(
-        max_length=50,
-        verbose_name="نام کتاب درسی",
-    )
-    units = models.IntegerField(
-        verbose_name="تعداد واحد",
-    )
-    teacher = models.ManyToManyField(
-        to='account.User',
-        related_name="teacher_book",
-        limit_choices_to={"is_teacher": True},
-        blank=True,
-        verbose_name="دبیر کتاب",
-    )
-    grade = models.ForeignKey(
-        Grade,
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="grade_books",
-        verbose_name="مقطع",
-    )
-    major = models.ManyToManyField(
-        Major,
-        blank=True,
-        related_name="major_books",
-        verbose_name="رشته",
-    )
+    name = models.CharField(max_length=50, verbose_name="نام کتاب درسی")
+    units = models.IntegerField(verbose_name="تعداد واحد")
+    teacher = models.ManyToManyField(to='account.User', related_name="teacher_book",
+                                     limit_choices_to={"is_teacher": True}, blank=True, verbose_name="دبیر کتاب")
+    grade = models.ForeignKey(Grade, null=True, blank=True, on_delete=models.SET_NULL, related_name="grade_books",
+                              verbose_name="مقطع")
+    major = models.ManyToManyField(Major, blank=True, related_name="major_books", verbose_name="رشته")
 
     # Metadata
     class Meta:
@@ -319,34 +207,14 @@ class Attendance(models.Model):
     """
 
     # Fields
-    attendance_class = models.ForeignKey(
-        Classes,
-        on_delete=models.CASCADE,
-        related_name="attendance_class",
-        verbose_name="کلاس",
-    )
-    book = models.ForeignKey(
-        Books,
-        on_delete=models.CASCADE,
-        related_name="attendance_book",
-        verbose_name="کتاب",
-    )
-    date = models.CharField(
-        max_length=50,
-        default=str(jdatetime.date.fromgregorian(date=timezone.now())),
-        verbose_name="تاریخ کلاس",
-    )
-    create = models.DateTimeField(
-        default=timezone.now,
-        verbose_name="تاریخ ساخت کلاس",
-    )
-    teacher = models.ForeignKey(
-        to='account.User',
-        on_delete=models.CASCADE,
-        related_name="attendance_teacher",
-        default=1,
-        verbose_name="دبیر",
-    )
+    attendance_class = models.ForeignKey(Classes, on_delete=models.CASCADE, related_name="attendance_class",
+                                         verbose_name="کلاس")
+    book = models.ForeignKey(Books, on_delete=models.CASCADE, related_name="attendance_book", verbose_name="کتاب")
+    date = models.CharField(max_length=50, default=str(jdatetime.date.fromgregorian(date=timezone.now())),
+                            verbose_name="تاریخ کلاس")
+    create = models.DateTimeField(default=timezone.now, verbose_name="تاریخ ساخت کلاس")
+    teacher = models.ForeignKey(to='account.User', on_delete=models.CASCADE, related_name="attendance_teacher",
+                                default=1, verbose_name="دبیر")
 
     # Metadata
     class Meta:
@@ -381,30 +249,11 @@ class Assign(models.Model):
     )
 
     # Fields
-    attendance = models.ForeignKey(
-        Attendance,
-        on_delete=models.CASCADE,
-        related_name="att_assign",
-    )
-    student = models.ForeignKey(
-        to='account.User',
-        unique=False,
-        on_delete=models.CASCADE,
-        related_name='stu_assign',
-    )
-    attendance_status = models.CharField(
-        choices=ATTENDANCE_STATUS,
-        max_length=15,
-        null=True,
-        blank=True,
-        verbose_name="وضعیت حضور و غیاب",
-    )
-    attendance_note = models.CharField(
-        max_length=100,
-        null=True,
-        blank=True,
-        verbose_name='توضیحات بیشتر',
-    )
+    attendance = models.ForeignKey(Attendance, on_delete=models.CASCADE, related_name="att_assign")
+    student = models.ForeignKey(to='account.User', unique=False, on_delete=models.CASCADE, related_name='stu_assign')
+    attendance_status = models.CharField(choices=ATTENDANCE_STATUS, max_length=15, null=True, blank=True,
+                                         verbose_name="وضعیت حضور و غیاب")
+    attendance_note = models.CharField(max_length=100, null=True, blank=True, verbose_name='توضیحات بیشتر')
 
     # Metadata
     class Meta:
@@ -423,15 +272,8 @@ class ReportCard(models.Model):
     """
 
     # Fields
-    student = models.ForeignKey(
-        to='account.User',
-        on_delete=models.CASCADE,
-        related_name='stu_rc',
-        verbose_name='دانش آموز',
-    )
-    report_card = models.TextField(
-        verbose_name='کارنامه',
-    )
+    student = models.ForeignKey(to='account.User', on_delete=models.CASCADE, related_name='stu_rc', verbose_name='دانش آموز')
+    report_card = models.TextField(verbose_name='کارنامه')
 
     # Methods
     def __str__(self):
@@ -445,25 +287,10 @@ class HomeWork(models.Model):
     """
 
     # Fields
-    attendance = models.ForeignKey(
-        Attendance,
-        on_delete=models.CASCADE,
-        related_name='att_home_work',
-        verbose_name='برای کلاس',
-    )
-    title = models.CharField(
-        max_length=20,
-        verbose_name='عنوان',
-    )
-    description = models.TextField(
-        max_length=120,
-        verbose_name='شرح تکلیف',
-        blank=True,
-    )
-    create = models.DateTimeField(
-        default=timezone.now,
-        verbose_name="تاریخ ساخت تکلیف",
-    )
+    attendance = models.ForeignKey(to='Attendance', on_delete=models.CASCADE, related_name='att_home_work', verbose_name='برای کلاس')
+    title = models.CharField(max_length=20, verbose_name='عنوان')
+    description = models.TextField(max_length=120, verbose_name='شرح تکلیف', blank=True)
+    create = models.DateTimeField(default=timezone.now, verbose_name="تاریخ ساخت تکلیف")
 
     # Metadata
     class Meta:
@@ -493,32 +320,12 @@ class EmploymentForm(models.Model):
     """
 
     # Fields
-    student = models.ForeignKey(
-        to='account.User',
-        on_delete=models.CASCADE,
-        related_name='stu_emp_form',
-        verbose_name='دانش آموز',
-    )
-    organ = models.CharField(
-        max_length=25,
-        verbose_name='ارگان مورد نظر',
-    )
-    status = models.CharField(
-        max_length=15,
-        choices=FORM_STATUS,
-        default='در انتظار بررسی',
-        verbose_name='وضعیت',
-    )
-    form_image = models.ImageField(
-        upload_to='main/employment-form/',
-        null=True,
-        blank=True,
-        verbose_name='تصویر فرم',
-    )
-    create = models.DateTimeField(
-        default=timezone.now,
-        verbose_name="تاریخ ساخت فرم",
-    )
+    student = models.ForeignKey(to='account.User', on_delete=models.CASCADE, related_name='stu_emp_form',
+                                verbose_name='دانش آموز')
+    organ = models.CharField(max_length=25, verbose_name='ارگان مورد نظر')
+    status = models.CharField(max_length=15, choices=FORM_STATUS, default='در انتظار بررسی', verbose_name='وضعیت')
+    form_image = models.ImageField(upload_to='main/employment-form/', null=True, blank=True, verbose_name='تصویر فرم')
+    create = models.DateTimeField(default=timezone.now, verbose_name="تاریخ ساخت فرم")
 
     # Metadata
     class Meta:
