@@ -1,7 +1,8 @@
 from django.db import models
+from extensions.models import BaseModel
 
 
-class SiteSetting(models.Model):
+class SiteSetting(BaseModel):
     COLOR_THEME = (
         ("green", "سبز"),
         ("orange", "نارنجی"),
@@ -30,7 +31,7 @@ class SiteSetting(models.Model):
         return self.school_name
 
 
-class FooterLinkBox(models.Model):
+class FooterLinkBox(BaseModel):
     # Fields
     title = models.CharField(max_length=200, verbose_name='عنوان')
 
@@ -44,7 +45,7 @@ class FooterLinkBox(models.Model):
         return self.title
 
 
-class FooterLink(models.Model):
+class FooterLink(BaseModel):
     # Fields
     title = models.CharField(max_length=200, verbose_name='عنوان')
     url = models.URLField(max_length=60, verbose_name='لینک', null=True, blank=True)
@@ -60,7 +61,7 @@ class FooterLink(models.Model):
         return self.title
 
 
-class Slider(models.Model):
+class Slider(BaseModel):
     # Fields
     title = models.CharField(max_length=200, verbose_name='عنوان')
     url = models.URLField(verbose_name='لینک')

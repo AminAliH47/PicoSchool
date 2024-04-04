@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from account.models import User
 from extensions.utils import jalili_converter
+from extensions.models import BaseModel
 from manager.models import (
     Classes,
     Books,
@@ -11,7 +12,7 @@ from manager.models import (
 import uuid
 
 
-class Quiz(models.Model):
+class Quiz(BaseModel):
     """
     Model for Main Quiz
     """
@@ -57,7 +58,7 @@ class Quiz(models.Model):
         return jalili_converter(self.created)
 
 
-class QuizQuestion(models.Model):
+class QuizQuestion(BaseModel):
     """
     Model for main quiz questions
     """
@@ -86,7 +87,7 @@ class QuizQuestion(models.Model):
         return self.answer_question.all()
 
 
-class QuizMultipleAnswers(models.Model):
+class QuizMultipleAnswers(BaseModel):
     """
     Model for Answer multiple choice questions
     """
@@ -107,7 +108,7 @@ class QuizMultipleAnswers(models.Model):
         return self.text
 
 
-class QuizDescAnswers(models.Model):
+class QuizDescAnswers(BaseModel):
     """
     Model for description Answer questions
     """
@@ -128,7 +129,7 @@ class QuizDescAnswers(models.Model):
         return format_html(self.question.text)
 
 
-class QuizResult(models.Model):
+class QuizResult(BaseModel):
     """
     Model for Main quiz result
     """

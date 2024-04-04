@@ -6,10 +6,11 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 
 from extensions.utils import jalili_converter, change_month
+from extensions.models import BaseModel
 
 
 # Events (Calendar) Section
-class EventCalendar(models.Model):
+class EventCalendar(BaseModel):
     """
     Model for Main calendar events
     """
@@ -48,7 +49,7 @@ class EventCalendar(models.Model):
         return events
 
 
-class ExternalEventCalendar(models.Model):
+class ExternalEventCalendar(BaseModel):
     """
     Model for external Main calendar events
     """
@@ -71,7 +72,7 @@ class ExternalEventCalendar(models.Model):
 
 
 # Notice Box Section
-class NoticeBox(models.Model):
+class NoticeBox(BaseModel):
     """
     Model for main Notice box
     """
@@ -104,7 +105,7 @@ class NoticeBox(models.Model):
 
 
 # Grade Section
-class Grade(models.Model):
+class Grade(BaseModel):
     """
     Model for School grads
     """
@@ -142,7 +143,7 @@ class Major(models.Model):
 
 
 # Classes Section
-class Classes(models.Model):
+class Classes(BaseModel):
     """
     Model for school classes
     """
@@ -176,7 +177,7 @@ class Classes(models.Model):
         return count
 
 
-class Books(models.Model):
+class Books(BaseModel):
     """
     Model for class books
     """
@@ -200,7 +201,7 @@ class Books(models.Model):
         return self.name
 
 
-class Attendance(models.Model):
+class Attendance(BaseModel):
     """
     Model for students attendance
     this model will create a list of student for a book on a special date
@@ -238,7 +239,7 @@ class Attendance(models.Model):
         return reverse_lazy('main:attendance_detail', kwargs={'pk': self.pk, 'date': self.date})
 
 
-class Assign(models.Model):
+class Assign(BaseModel):
     """
     this model is for Establishing a relationship between Attendance and Students Status
     """
@@ -266,7 +267,7 @@ class Assign(models.Model):
 
 
 # Report card Section
-class ReportCard(models.Model):
+class ReportCard(BaseModel):
     """
     Model for Report card (incomplete)
     """
@@ -281,7 +282,7 @@ class ReportCard(models.Model):
 
 
 # Home work status
-class HomeWork(models.Model):
+class HomeWork(BaseModel):
     """
     Model for students home work
     """
@@ -314,7 +315,7 @@ FORM_STATUS = (
 )
 
 
-class EmploymentForm(models.Model):
+class EmploymentForm(BaseModel):
     """
     Model for student employment form request
     """

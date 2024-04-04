@@ -1,10 +1,10 @@
 from django.db import models
-from django.db.models import Count
 from django.utils import timezone
 from account.models import User
+from extensions.models import BaseModel
 
 
-class Poll(models.Model):
+class Poll(BaseModel):
     """
     Model for Main Poll
     """
@@ -38,7 +38,7 @@ class Poll(models.Model):
         return polls
 
 
-class PollOptions(models.Model):
+class PollOptions(BaseModel):
     """
     Model for Main poll options
     """
