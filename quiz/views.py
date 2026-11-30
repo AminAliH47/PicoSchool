@@ -386,6 +386,13 @@ def result_detail(request, pk, stu_pk):
 
 
 # This Return Data from Student Result
+@login_required()
+@allow_user(['is_superuser', 'is_manager', 'is_teacher', 'is_student'])
 def result_data(request, pk):
-    result = get_object_or_404(QuizResult, pk=pk)
+    results = QuizResult.objects.all()
+    if request.user.is_student:
+        results = results.filter(user=request.user)
+    elif request.user.is_teacher:
+        results = results.filter(quiz__quiz_class__teacher__pk=request.user.pk)
+    result = get_object_or_404(results, pk=pk)
     return JsonResponse({"data": result.data})
